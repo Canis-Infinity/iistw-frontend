@@ -8,6 +8,8 @@ import Promotions from '@/sections/Promotions';
 import { getPromotionsAmount, getPromotionsData } from '@/utils/getPromotions';
 import { getApiData } from '@/utils/getApiData';
 
+export const dynamic = 'force-dynamic';
+
 export default async function Home() {
   const [socialMediasResult, worksResult] = await Promise.all([
     getApiData('/api/about'),
