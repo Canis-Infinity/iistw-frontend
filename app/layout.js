@@ -52,7 +52,7 @@ export const metadata = {
   },
   openGraph: {
     title: "Infinity 資訊",
-    url: "https://blog.iistw.com/",
+    url: "https://iistw.com/",
     siteName: "Infinity 資訊",
     description: siteDescription,
     type: "website",

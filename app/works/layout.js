@@ -38,7 +38,7 @@ export const metadata = {
   },
   openGraph: {
     title: '作品列表｜Infinity 資訊',
-    url: 'https://blog.iistw.com/',
+    url: 'https://iistw.com/',
     siteName: 'Infinity 資訊',
     description: siteDescription,
     type: 'website',
