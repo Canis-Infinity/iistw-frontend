@@ -260,9 +260,19 @@ export const translations = {
     },
     submit: {
       pending: {
-        tw: '聯絡表單提交中',
-        cn: '联络表单提交中',
-        en: 'Contact form submission in progress',
+        tw: '正在送出留言',
+        cn: '正在发送留言',
+        en: 'Sending your message…',
+      },
+      successDescription: {
+        tw: '我會盡快透過電子郵件回覆您。',
+        cn: '我会尽快通过电子邮件回复您。',
+        en: 'I’ll reply by email as soon as possible.',
+      },
+      errorDescription: {
+        tw: '請檢查網路連線與填寫內容後再試一次。',
+        cn: '请检查网络连接和填写内容后重试。',
+        en: 'Check your connection and form details, then try again.',
       },
       success: {
         tw: '已收到您的留言',
@@ -270,9 +280,9 @@ export const translations = {
         en: 'We’ve received your message.',
       },
       error: {
-        tw: '聯絡表單提交失敗',
-        cn: '联络表单提交失败',
-        en: 'Contact form submission failed',
+        tw: '無法確認留言是否送達',
+        cn: '无法确认留言是否送达',
+        en: 'Couldn’t confirm submission',
       },
     },
     form: {

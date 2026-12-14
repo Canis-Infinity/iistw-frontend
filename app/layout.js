@@ -122,7 +122,6 @@ export default async function RootLayout({ children }) {
         <ThemeProviders>
           <LangProviders>
             <TooltipProvider>
-              <Toaster limit={5} timeout={4000} />
               <NextTopLoader />
               {isMaintenence ? (
                 <Maintenence />
@@ -134,6 +133,7 @@ export default async function RootLayout({ children }) {
                   <ScrollToTop />
                 </>
               )}
+              <Toaster />
             </TooltipProvider>
           </LangProviders>
         </ThemeProviders>

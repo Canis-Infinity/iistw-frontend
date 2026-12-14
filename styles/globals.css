@@ -204,13 +204,13 @@ textarea {
 }
 
 h1,
-h2,
+h2:not([data-slot="toast-title"]),
 h3,
 h3,
 h4,
 h5,
 h6,
-p {
+p:not([data-slot="toast-description"]) {
   width: 100%;
   line-height: 1.5;
 }
@@ -220,7 +220,7 @@ h1 {
   font-weight: 500;
 }
 
-h2 {
+h2:not([data-slot="toast-title"]) {
   font-size: 2rem;
   font-weight: 500;
 }
@@ -245,7 +245,7 @@ h6 {
   font-weight: 500;
 }
 
-p {
+p:not([data-slot="toast-description"]) {
   font-size: 1rem;
   font-weight: 400;
 }

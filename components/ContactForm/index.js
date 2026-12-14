@@ -85,12 +85,21 @@ export default function ContactForm({ lang }) {
     if (requiredFields.some((field) => !formData[field])) return;
 
     setSubmitting(true);
-    const id = toast.add({ type: 'loading', title: langObj.submit.pending[lang], timeout: 0 });
     try {
-      await submitContact(formData);
-      toast.update(id, { type: 'success', title: langObj.submit.success[lang], timeout: 4000 });
+      await toast.promise(submitContact(formData), {
+        loading: { title: langObj.submit.pending[lang] },
+        success: {
+          title: langObj.submit.success[lang],
+          description: langObj.submit.successDescription[lang],
+        },
+        error: {
+          title: langObj.submit.error[lang],
+          description: langObj.submit.errorDescription[lang],
+        },
+      });
     } catch {
-      toast.update(id, { type: 'error', title: langObj.submit.error[lang], timeout: 4000 });
+      // toast.promise 已顯示錯誤，保留表單內容供重試。
+      return;
     } finally {
       setSubmitting(false);
     }
