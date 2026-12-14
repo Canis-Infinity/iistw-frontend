@@ -265,9 +265,9 @@ export const translations = {
         en: 'Contact form submission in progress',
       },
       success: {
-        tw: '聯絡表單提交成功',
-        cn: '联络表单提交成功',
-        en: 'Contact form submitted successfully',
+        tw: '已收到您的留言',
+        cn: '已收到您的留言',
+        en: 'We’ve received your message.',
       },
       error: {
         tw: '聯絡表單提交失敗',

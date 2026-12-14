@@ -1,8 +1,7 @@
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { LiaTelegramPlane, LiaRedoAltSolid } from 'react-icons/lia';
-import { toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
-import axios from 'axios';
+import { toast } from '@/components/ui/toast';
+import { submitContact } from './submitContact';
 import { translations, contactGenderOptions, contactQuestionOptions } from '@/utils/i18n';
 import { Button } from '@/components/ui/button';
 import {
@@ -37,19 +36,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { Spinner } from '@/components/ui/spinner';
 
-const defaultProps = {
-  position: 'top-center',
-  autoClose: 3000,
-  hideProgressBar: false,
-  closeOnClick: true,
-  pauseOnHover: true,
-  pauseOnFocusLoss: true,
-  draggable: true,
-  theme: 'dark',
-  // transition: bounce,
-};
-
-export default function ContactForm({ theme, lang }) {
+export default function ContactForm({ lang }) {
   const langObj = translations.contactForm;
 
   const [formData, setFormData] = useState({
@@ -89,49 +76,24 @@ export default function ContactForm({ theme, lang }) {
     return requiredError[lang];
   };
 
-  const submitToast = useRef(null);
-
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    if (submitting) return;
     setSubmitted(true);
 
     const requiredFields = ['name', 'gender', 'email', 'question', 'message'];
     if (requiredFields.some((field) => !formData[field])) return;
 
     setSubmitting(true);
-    submitToast.current = toast.loading(langObj.submit.pending[lang], {...defaultProps});
-    axios
-      .post(`${process.env.baseUrl}/api/contact`, formData)
-      .then((res) => {
-        if (res.status === 200) {
-          console.log(res.data.message)
-          return toast.update(submitToast.current, {
-            render: langObj.submit.success[lang],
-            type: 'success',
-            isLoading: false,
-            ...defaultProps,
-          });
-        } else {
-          return toast.update(submitToast.current, {
-            render: langObj.submit.error[lang],
-            type: 'error',
-            isLoading: false,
-            ...defaultProps,
-          });
-        }
-      })
-      .catch((error) => {
-        console.log('error', error);
-        return toast.update(submitToast.current, {
-          render: langObj.submit.error[lang],
-          type: 'error',
-          isLoading: false,
-          ...defaultProps,
-        });
-      })
-      .finally(() => {
-        setSubmitting(false);
-      });
+    const id = toast.add({ type: 'loading', title: langObj.submit.pending[lang], timeout: 0 });
+    try {
+      await submitContact(formData);
+      toast.update(id, { type: 'success', title: langObj.submit.success[lang], timeout: 4000 });
+    } catch {
+      toast.update(id, { type: 'error', title: langObj.submit.error[lang], timeout: 4000 });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (

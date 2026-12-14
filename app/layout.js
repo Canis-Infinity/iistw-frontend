@@ -1,5 +1,5 @@
 import { ServiceWorkerRegistration } from "@/components/service-worker-registration";
-import { ToastContainer } from "react-toastify";
+import { Toaster } from "@/components/ui/toast";
 import NextTopLoader from "nextjs-toploader";
 import Maintenence from "@/components/Maintenence";
 import Navbar from "@/components/Navbar";
@@ -122,7 +122,7 @@ export default async function RootLayout({ children }) {
         <ThemeProviders>
           <LangProviders>
             <TooltipProvider>
-              <ToastContainer limit={5} />
+              <Toaster limit={5} timeout={4000} />
               <NextTopLoader />
               {isMaintenence ? (
                 <Maintenence />
